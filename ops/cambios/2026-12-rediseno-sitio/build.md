@@ -28,3 +28,17 @@ Revisión 2 (reemplaza la primera versión, que el dueño encontró muy parecida
 - `npm run lint`: pass
 - `npm run build`: pass
 - Revisión visual: capturas con Chromium headless (WebGL por software) en escritorio 1440×900 y móvil 390×844, en cada etapa del recorrido y cada sección, más `prefers-reduced-motion`. Se corrigieron: globo del hero tapando el texto, brillo excesivo, globo mirando de lado, escena tapada por el texto en móvil, cruces recortadas. Falta verlo en un navegador real con GPU y en Safari/Firefox (04_publicar).
+
+## Despliegue en Cloudflare Workers (2026-12-02)
+
+El sitio deja de publicarse como archivos estáticos: la lista de espera (Server Action), el redirect `/agro` → `/agroindex-mcp` y `next/image` necesitan servidor. Ahora corre como Worker con OpenNext (`@opennextjs/cloudflare`).
+
+- `wrangler.jsonc` (nuevo): Worker, `nodejs_compat`, assets en `.open-next/assets`. El `name` debe coincidir con el Worker que ya existe en Cloudflare.
+- `open-next.config.ts` (nuevo): sin caché incremental (todo es estático en el build; no hay ISR).
+- `package.json`: `next` y `eslint-config-next` 16.3.5 → 16.4.6 (OpenNext 1.20 exige `>=16.4.5`); `@opennextjs/cloudflare`, `wrangler`; scripts `preview` y `deploy`.
+- `next.config.ts`: `images.unoptimized` (el Worker no optimiza imágenes).
+- `.gitignore`: `.open-next/`, `.wrangler/`, `.dev.vars*`.
+- Preview local: `npm run preview`. Despliegue: build `npx opennextjs-cloudflare build`, deploy `npx opennextjs-cloudflare deploy`.
+- Secretos de la lista de espera en el Worker: `KV_REST_API_URL`, `KV_REST_API_TOKEN` (`npx wrangler secret put …`).
+
+Verificación: `npm run lint` y `opennextjs-cloudflare build` pasan; bundle 2,1 MiB gzip (cabe en el plan gratis, límite 3 MiB). En `opennextjs-cloudflare preview`: `/`, `/proyectos`, `/agroindex-mcp`, sitemap, robots, OG, `llms.txt` y el logo responden 200; `/agro` → 308 a `/agroindex-mcp`; el formulario ejecuta la Server Action en el Worker y, sin secretos, responde el error previsto.

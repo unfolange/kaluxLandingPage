@@ -6,7 +6,7 @@
 Pre-checklist hecho en la sesión desatendida; la revisión del preview y la aprobación son de quien revisa el PR.
 
 ## Bloqueos antes del merge
-- [ ] Almacenamiento en producción: variables `KV_REST_API_URL` + `KV_REST_API_TOKEN` (o las `UPSTASH_REDIS_REST_*`) en el hosting. Sin ellas el formulario responde con error.
+- [ ] Almacenamiento en producción: variables `KV_REST_API_URL` + `KV_REST_API_TOKEN` (o las `UPSTASH_REDIS_REST_*`) como secretos del Worker de Cloudflare (`npx wrangler secret put …`). Sin ellas el formulario responde con error.
 - [ ] Probar un registro real contra Redis en el preview.
 - [ ] `CONTACT_EMAIL` real (hoy es un placeholder y la autorización de datos lo usa para pedir el borrado).
 - [ ] Política de tratamiento de datos publicada (Ley 1581 de 2012) y enlazada desde la casilla de autorización.

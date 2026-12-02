@@ -1,0 +1,15 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// Must match the name of the existing Worker in Cloudflare, or a new one is created.
+	"name": "kaelux-landing",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"observability": { "enabled": true }
+	// Waitlist secrets (not in this file): KV_REST_API_URL, KV_REST_API_TOKEN.
+	// Set with `npx wrangler secret put <NAME>`; locally in .dev.vars.
+}

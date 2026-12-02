@@ -42,3 +42,8 @@ next-env.d.ts
 
 # local waitlist entries (dev)
 /.data/
+
+# cloudflare (opennext / wrangler)
+/.open-next/
+/.wrangler/
+.dev.vars*
