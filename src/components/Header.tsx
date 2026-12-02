@@ -1,51 +1,75 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
+import { CtaArrow } from "./CtaArrow";
 import { CONTACT_URL, WHATSAPP_URL } from "@/lib/content";
+import { ProjectsMenu } from "./ProjectsMenu";
 
-const NAV_LINKS = [
+type NavLink = { href: string; label: string };
+
+const HOME_NAV: NavLink[] = [
   { href: "#problema", label: "El problema" },
   { href: "#metodologia", label: "Cómo lo hacemos" },
   { href: "#clientes", label: "Para quién es" },
   { href: "#proceso", label: "Proceso" },
 ];
 
-export function Header() {
+type HeaderProps = {
+  /** Page anchors; defaults to the home page's. The "Proyectos" menu always follows them. */
+  nav?: NavLink[];
+  /** Where the logo goes: "#top" on the home page, "/" elsewhere. */
+  logoHref?: string;
+  /** Replaces the default "Agendar diagnóstico" CTA (an in-page link). */
+  cta?: NavLink;
+  /** Secondary "Tengo una pregunta" link; defaults to the general WhatsApp message. */
+  whatsappHref?: string;
+};
+
+export function Header({ nav = HOME_NAV, logoHref = "#top", cta, whatsappHref = WHATSAPP_URL }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/85 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 lg:px-8">
-        <Link href="#top" aria-label="Kaelux, inicio">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/50 bg-background/55 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5 lg:px-8">
+        <Link href={logoHref} aria-label="Kaelux, inicio">
           <Logo />
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
-          {NAV_LINKS.map((link) => (
-            <a
+        <nav className="hidden items-center gap-1 rounded-full border border-border/70 bg-background/40 p-1 lg:flex">
+          {nav.map((link) => (
+            <Link
               key={link.href}
               href={link.href}
-              className="text-sm text-muted transition-colors hover:text-foreground"
+              className="whitespace-nowrap rounded-full px-3 py-1.5 text-sm text-muted transition-colors hover:bg-panel hover:text-foreground xl:px-4"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
+          <ProjectsMenu />
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <a
-            href={WHATSAPP_URL}
+            href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center rounded-sm border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent/60 sm:inline-flex"
+            className="btn btn-secondary hidden px-4 py-2 font-medium xl:inline-flex"
           >
             Tengo una pregunta
           </a>
-          <a
-            href={CONTACT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center rounded-sm border border-accent/60 bg-accent-deep/10 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent hover:bg-accent-deep/20"
-          >
-            Agendar diagnóstico
-          </a>
+          {cta ? (
+            <a href={cta.href} className="btn btn-primary py-1.5 pl-4 text-[0.8125rem]">
+              {cta.label}
+              <CtaArrow />
+            </a>
+          ) : (
+            <a
+              href={CONTACT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary py-1.5 pl-4 text-[0.8125rem]"
+            >
+              Agendar diagnóstico
+              <CtaArrow />
+            </a>
+          )}
         </div>
       </div>
     </header>

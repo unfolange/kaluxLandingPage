@@ -1,3 +1,6 @@
+import { Frame } from "./Frame";
+import { SectionLabel } from "./SectionLabel";
+
 const CRITERIA = [
   {
     tag: "01",
@@ -23,42 +26,40 @@ const CRITERIA = [
 
 export function IdealClient() {
   return (
-    <section id="clientes" className="border-b border-border">
-      <div className="mx-auto max-w-6xl px-6 py-24 lg:px-8">
-        <div className="flex items-center gap-3">
-          <span className="h-px w-8 bg-accent" />
-          <span className="font-mono text-xs tracking-[0.25em] text-muted">
-            05 · PARA QUIÉN ES
-          </span>
-        </div>
+    <Frame id="clientes" colClassName="pb-0 lg:pb-0">
+      <SectionLabel number="05">PARA QUIÉN ES</SectionLabel>
 
-        <h2 className="mt-6 max-w-2xl text-3xl font-semibold leading-tight text-balance sm:text-4xl">
-          No filtramos por industria ni tamaño. Filtramos por esto.
-        </h2>
-        <p className="mt-5 max-w-2xl leading-relaxed text-muted">
-          Trabajamos con cualquier empresa que quiera implementar IA en
-          serio — pyme, corporativo o banco. Lo que importa no es el sector,
-          es qué tan lista está tu operación para construir sobre ella.
-        </p>
+      <h2 className="mt-6 max-w-3xl text-[2rem] font-semibold leading-[1.12] tracking-[-0.02em] text-balance sm:text-[2.75rem]">
+        No filtramos por industria ni tamaño. Filtramos por esto.
+      </h2>
+      <p className="mt-6 max-w-[40rem] leading-[1.65] text-muted">
+        Trabajamos con cualquier empresa que quiera implementar IA en
+        serio — pyme, corporativo o banco. Lo que importa no es el sector,
+        es qué tan lista está tu operación para construir sobre ella.
+      </p>
 
-        <div className="mt-14 grid gap-10 sm:grid-cols-2">
-          {CRITERIA.map((c) => (
-            <div key={c.tag} className="flex gap-5">
-              <span className="font-mono text-xs tracking-widest text-accent">
-                {c.tag}
-              </span>
-              <div>
-                <h3 className="text-base font-semibold text-foreground">
-                  {c.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {c.body}
-                </p>
-              </div>
+      <div className="cells mt-16 border-b-0 sm:grid-cols-2">
+        {CRITERIA.map((c) => (
+          <div key={c.tag} className="cell flex gap-5">
+            {/* A check mark: each criterion is something to tick off. */}
+            <span
+              aria-hidden="true"
+              className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border border-accent/60 text-accent"
+            >
+              <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none">
+                <path d="M2.5 6.2 5 8.5 9.5 3.5" stroke="currentColor" strokeWidth="1.6" />
+              </svg>
+            </span>
+            <div>
+              <h3 className="text-lg font-semibold text-foreground">
+                <span className="sr-only">{c.tag}. </span>
+                {c.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{c.body}</p>
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
-    </section>
+    </Frame>
   );
 }

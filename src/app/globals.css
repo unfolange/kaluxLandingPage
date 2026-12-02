@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/*
+ * Tokens. The palette predates the redesign and stays (brief 2026-12);
+ * --holo is the one addition: pale projection blue, used for the 3D scene,
+ * glows and the keyboard focus ring.
+ */
 :root {
   --background: #0b1120;
   --panel: #151b2b;
@@ -9,6 +14,11 @@
   --muted: #8b93a8;
   --accent-deep: #0d47ff;
   --accent: #268bff;
+  --holo: #9fd0ff;
+  /* Data colours (diverging poles + neutral midpoint). Only /agroindex-mcp uses them. */
+  --cheap: #2aa999;
+  --dear: #e5792b;
+  --mid: #2b3446;
 }
 
 @theme inline {
@@ -20,13 +30,27 @@
   --color-muted: var(--muted);
   --color-accent-deep: var(--accent-deep);
   --color-accent: var(--accent);
+  --color-holo: var(--holo);
+  --color-cheap: var(--cheap);
+  --color-dear: var(--dear);
+  --color-mid: var(--mid);
   --font-sans: var(--font-exo2);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Anchored sections clear the fixed header. */
+[id] {
+  scroll-margin-top: 4.5rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-exo2), "Segoe UI", Arial, sans-serif;
+  font-feature-settings: "tnum" 1;
 }
 
 ::selection {
@@ -34,13 +58,369 @@ body {
   color: #ffffff;
 }
 
-.bg-grid {
-  background-image:
-    linear-gradient(to right, var(--border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 56px 56px;
+:focus-visible {
+  outline: 2px solid var(--holo);
+  outline-offset: 3px;
 }
 
 .text-balance {
   text-wrap: balance;
+}
+
+/*
+ * Component classes live in a layer so Tailwind utilities on the same
+ * element (pb-0, border-b-0, bg-[...]) override them.
+ */
+@layer components {
+/* ------------------------------------------------------------ labels */
+
+/* Section label: number in accent, a short rule, the title in muted. */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+.section-label > b {
+  font-weight: 600;
+  color: var(--accent);
+}
+.section-label > i {
+  display: block;
+  width: 1rem;
+  height: 1px;
+  background: var(--border);
+}
+
+/* The hero's pill label. */
+.pill-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--background) 60%, transparent);
+  padding: 0.35rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--foreground);
+  backdrop-filter: blur(6px);
+}
+
+/* ----------------------------------------------------------- buttons */
+
+/* Interactive things are pills; structure is square-cornered. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border-radius: 999px;
+  padding: 0.7rem 1.4rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+.btn-primary {
+  background: var(--foreground);
+  color: var(--background);
+  padding-right: 0.45rem;
+}
+.btn-primary:hover {
+  background: #ffffff;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.btn-secondary {
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--background) 50%, transparent);
+}
+.btn-secondary:hover {
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+}
+/* The circle at the end of a primary button, holding the Kaelux chevron. */
+.btn-arrow {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 999px;
+  background: var(--accent-deep);
+  color: #fff;
+  transition: transform 160ms ease;
+}
+.btn-primary:hover .btn-arrow {
+  transform: translateX(2px);
+}
+
+/* ------------------------------------------------------------ fields */
+
+/* Form fields are interactive, so they're pills like the buttons. */
+.field {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--background) 60%, transparent);
+  padding: 0.7rem 1.2rem;
+  font-size: 0.9375rem;
+  color: var(--foreground);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.field::placeholder {
+  color: var(--muted);
+}
+.field:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+.field:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.field[aria-invalid="true"] {
+  border-color: #ff8a8a;
+}
+.field-select {
+  appearance: none;
+  padding-right: 2.6rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%238b93a8' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 0.9rem;
+}
+.field-select option {
+  background: var(--panel);
+  color: var(--foreground);
+}
+
+/* ------------------------------------------------------------ frames */
+
+/*
+ * The page is one framed column: continuous vertical rules at the column
+ * edges, a horizontal rule at every section, and a "+" wherever two rules
+ * cross.
+ */
+.frame {
+  border-top: 1px solid var(--border);
+}
+.frame-col {
+  position: relative;
+  margin-inline: auto;
+  max-width: 72rem;
+  border-inline: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  padding: 6rem 1.5rem;
+}
+@media (min-width: 1024px) {
+  .frame-col {
+    padding: 7rem 3rem;
+  }
+}
+.frame-col::before,
+.frame-col::after,
+.cell::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -6px;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--muted), var(--muted)) center / 11px 1px no-repeat,
+    linear-gradient(var(--muted), var(--muted)) center / 1px 11px no-repeat;
+}
+.frame-col::before {
+  left: -6px;
+}
+.frame-col::after {
+  right: -6px;
+}
+
+/*
+ * Cells: a grid whose 1px gaps are the rules. Each cell marks its own
+ * top-left corner with a "+". Bleeds to the frame edges.
+ */
+.cells {
+  display: grid;
+  gap: 1px;
+  background: var(--border);
+  border-block: 1px solid var(--border);
+  margin-inline: -1.5rem;
+}
+@media (min-width: 1024px) {
+  .cells {
+    margin-inline: -3rem;
+  }
+}
+.cell {
+  position: relative;
+  background: var(--background);
+  padding: 2rem 1.5rem;
+}
+@media (min-width: 1024px) {
+  .cell {
+    padding: 2.5rem 3rem;
+  }
+}
+.cell::before {
+  left: -6px;
+}
+
+/* ----------------------------------------------------------- journey */
+
+/* CSS horizon: shown until the 3D scene takes over (or if it can't). */
+.journey-horizon {
+  position: absolute;
+  left: 50%;
+  top: 80svh;
+  width: max(150vw, 1100px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--background) 97%, transparent 100%);
+  box-shadow:
+    0 -1px 0 rgb(159 208 255 / 0.55),
+    0 -20px 60px -10px rgb(38 139 255 / 0.45),
+    0 -60px 160px -20px rgb(13 71 255 / 0.35);
+  transition: opacity 800ms ease;
+}
+.journey-canvas {
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+.journey[data-journey="on"] .journey-canvas {
+  opacity: 1;
+}
+.journey[data-journey="on"] .journey-horizon {
+  opacity: 0;
+}
+
+/*
+ * Scrim: keeps step text legible over the scene. Invisible on the hero
+ * (--journey 0), it fades in as the first step arrives.
+ */
+.journey-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--journey, 0);
+  background: linear-gradient(to top, rgb(11 17 32 / 0.92) 0%, rgb(11 17 32 / 0.55) 38%, transparent 62%);
+}
+@media (min-width: 1024px) {
+  .journey-scrim {
+    background: linear-gradient(to right, rgb(11 17 32 / 0.9) 0%, rgb(11 17 32 / 0.55) 34%, transparent 55%);
+  }
+}
+.journey:not([data-journey]) .journey-scrim {
+  display: none;
+}
+
+/* Without the scene, the steps sit in plain framed cards. */
+.journey:not([data-journey]) #recorrido > section {
+  min-height: auto;
+  padding-block: 3rem;
+}
+.journey:not([data-journey]) .journey-card {
+  border-left: 1px solid var(--accent);
+  padding-left: 1.5rem;
+}
+}
+
+/* -------------------------------------------------------------- agro */
+
+/*
+ * /agroindex-mcp theme: a product sub-brand. Same structure and type as the rest of
+ * the site, re-coloured by overriding the tokens: night-garden greens, an
+ * avocado accent, mango for the warm side of the data.
+ */
+.theme-agro {
+  --background: #0b120e;
+  --panel: #111a14;
+  --panel-raised: #18241c;
+  --border: #283a2e;
+  --foreground: #f1f3e8;
+  --muted: #9aab9d;
+  --accent-deep: #4c9a2a;
+  --accent: #a6d85f;
+  --holo: #e2f4b6;
+  --cheap: #2aa999;
+  --dear: #e5792b;
+  --mid: #2c3a31;
+  background: var(--background);
+  color: var(--foreground);
+}
+/* Overscroll and the area under the page take the agro background too. */
+body:has(.theme-agro) {
+  background: #0b120e;
+}
+.theme-agro ::selection {
+  background: var(--accent-deep);
+}
+
+/* Ticker: an endless strip; the list is rendered twice and slides by half. */
+.ticker-track {
+  animation: ticker 60s linear infinite;
+}
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ------------------------------------------------------------ motion */
+
+/*
+ * Process track: the line fills as the section scrolls through view.
+ * Scroll-driven animation is progressive: without support the line is
+ * simply full.
+ */
+.track-fill {
+  transform-origin: left center;
+}
+@supports (animation-timeline: view()) {
+  .track-fill {
+    animation: track-fill linear both;
+    animation-timeline: view();
+    animation-range: entry 40% cover 55%;
+  }
+}
+@keyframes track-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .track-fill {
+    animation: none !important;
+    transform: none !important;
+  }
+  .journey-canvas,
+  .journey-horizon {
+    transition: none;
+  }
+  .ticker-track {
+    animation: none;
+  }
+  .ticker {
+    overflow-x: auto;
+  }
 }

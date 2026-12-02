@@ -36,6 +36,20 @@ Cualquier empresa de Latinoamérica (pyme, corporativo o banco) que:
 3. Estimación de tiempo y costo según el tamaño de la empresa y sus objetivos.
 4. Construcción de la infraestructura sobre los sistemas actuales, sin detener la operación.
 
+## Productos propios
+
+Todos los proyectos: https://kaelux-ai.com/proyectos
+
+### AgroIndex MCP (lista de espera)
+
+Página: https://kaelux-ai.com/agroindex-mcp
+
+AgroIndex MCP es un servidor de Model Context Protocol (MCP) de Kaelux con los precios mayoristas oficiales de alimentos en Colombia (DANE SIPSA, en pesos colombianos por kilo): 371 productos en 107 mercados, con historia desde 2017. Permite a cualquier modelo de IA consultar historia de precios, comparar mercados, analizar estacionalidad y tendencia, estimar el costo de una receta y obtener pronósticos con intervalos y evidencia de precisión.
+
+- Los pronósticos con modelos de machine learning existen hoy solo para aguacate en Bogotá y Medellín; el resto de productos tiene análisis histórico y estacional.
+- Son precios mayoristas, no precios al consumidor.
+- Estado: lista de espera abierta, sin fecha de lanzamiento.
+
 ## Contacto
 
 - Sitio: https://kaelux-ai.com

@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { CONTACT_EMAIL, FACEBOOK_URL, INSTAGRAM_URL } from "@/lib/content";
+import { PROJECTS_PATH } from "@/lib/projects";
 import { Logo } from "./Logo";
 
 function FacebookIcon() {
@@ -19,23 +21,27 @@ function InstagramIcon() {
 
 export function Footer() {
   return (
-    <footer className="mx-auto max-w-6xl px-6 py-14 lg:px-8">
+    <footer className="frame">
+      <div className="frame-col py-14 lg:py-14">
       <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
         <Logo withTagline />
 
         <nav className="flex flex-wrap items-center gap-x-8 gap-y-2 text-sm text-muted">
-          <a href="#problema" className="hover:text-foreground">
+          <Link href="/#problema" className="hover:text-foreground">
             El problema
-          </a>
-          <a href="#metodologia" className="hover:text-foreground">
+          </Link>
+          <Link href="/#metodologia" className="hover:text-foreground">
             Cómo lo hacemos
-          </a>
-          <a href="#clientes" className="hover:text-foreground">
+          </Link>
+          <Link href="/#clientes" className="hover:text-foreground">
             Para quién es
-          </a>
-          <a href="#proceso" className="hover:text-foreground">
+          </Link>
+          <Link href="/#proceso" className="hover:text-foreground">
             Proceso
-          </a>
+          </Link>
+          <Link href={PROJECTS_PATH} className="hover:text-foreground">
+            Proyectos
+          </Link>
           <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-foreground">
             {CONTACT_EMAIL}
           </a>
@@ -65,6 +71,7 @@ export function Footer() {
 
       <div className="mt-10 border-t border-border pt-6 text-xs text-muted">
         <p>© {new Date().getFullYear()} Kaelux. Infraestructura, no agentes sueltos.</p>
+      </div>
       </div>
     </footer>
   );

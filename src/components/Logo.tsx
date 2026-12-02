@@ -30,7 +30,7 @@ export function Logo({ className, withTagline = false }: LogoProps) {
       <LogoMark className="h-7 w-7 shrink-0" />
       <div className="flex flex-col leading-none">
         <span className="text-lg font-semibold tracking-[0.14em] text-foreground">
-          KAELU<span className="text-accent">X</span>
+          KAELU<span className="text-[#268bff]">X</span>
         </span>
         {withTagline && (
           <span className="mt-1 text-[10px] font-medium tracking-[0.3em] text-muted">
