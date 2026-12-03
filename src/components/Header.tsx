@@ -4,6 +4,7 @@ import { CtaArrow } from "./CtaArrow";
 import { CONTACT_URL, WHATSAPP_URL } from "@/lib/content";
 import { ProjectsMenu } from "./ProjectsMenu";
 import { MobileMenu } from "./MobileMenu";
+import { SiteTabs, type SiteTab } from "./SiteTabs";
 
 type NavLink = { href: string; label: string };
 
@@ -19,13 +20,15 @@ type HeaderProps = {
   nav?: NavLink[];
   /** Where the logo goes: "#top" on the home page, "/" elsewhere. */
   logoHref?: string;
-  /** Replaces the default "Agendar diagnóstico" CTA (an in-page link). */
-  cta?: NavLink;
+  /** Replaces the default "Agendar diagnóstico" CTA; `external` opens it in a new tab. */
+  cta?: NavLink & { external?: boolean };
   /** Secondary "Tengo una pregunta" link; defaults to the general WhatsApp message. */
   whatsappHref?: string;
+  /** Shows the "Infraestructura | Formación" switch under the bar, with this tab selected. */
+  tab?: SiteTab;
 };
 
-export function Header({ nav = HOME_NAV, logoHref = "#top", cta, whatsappHref = WHATSAPP_URL }: HeaderProps) {
+export function Header({ nav = HOME_NAV, logoHref = "#top", cta, whatsappHref = WHATSAPP_URL, tab }: HeaderProps) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/50 bg-background/55 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5 lg:px-8">
@@ -56,7 +59,11 @@ export function Header({ nav = HOME_NAV, logoHref = "#top", cta, whatsappHref = 
             Tengo una pregunta
           </a>
           {cta ? (
-            <a href={cta.href} className="btn btn-primary hidden py-1.5 pl-4 text-[0.8125rem] sm:inline-flex">
+            <a
+              href={cta.href}
+              {...(cta.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="btn btn-primary hidden py-1.5 pl-4 text-[0.8125rem] sm:inline-flex"
+            >
               {cta.label}
               <CtaArrow />
             </a>
@@ -78,6 +85,7 @@ export function Header({ nav = HOME_NAV, logoHref = "#top", cta, whatsappHref = 
           />
         </div>
       </div>
+      {tab && <SiteTabs current={tab} />}
     </header>
   );
 }

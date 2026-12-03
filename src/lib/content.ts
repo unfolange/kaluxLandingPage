@@ -28,3 +28,7 @@ export const SITE_DESCRIPTION =
 export const AGRO_WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   "Hola, tengo una pregunta sobre AgroIndex MCP."
 )}`;
+
+export const TRAINING_WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  "Hola, quiero saber más sobre la formación en IA para equipos."
+)}`;

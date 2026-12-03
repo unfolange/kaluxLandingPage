@@ -8,6 +8,7 @@ import {
   SITE_NAME,
   SITE_URL,
 } from "@/lib/content";
+import { TRAINING_NAME, TRAINING_PATH } from "@/lib/training";
 import "./globals.css";
 
 const exo2 = Exo_2({
@@ -91,17 +92,31 @@ const jsonLd = {
     "Llama",
     "Mistral",
     "DeepSeek",
+    "Formación de equipos en IA",
   ],
-  makesOffer: {
-    "@type": "Offer",
-    itemOffered: {
-      "@type": "Service",
-      name: "Infraestructura de IA a medida",
-      description:
-        "Organización de la información y los sistemas de una empresa para implementar y escalar soluciones de IA sobre su propia infraestructura, con cualquier modelo y sin depender de un proveedor específico.",
-      provider: { "@type": "Organization", name: SITE_NAME },
+  makesOffer: [
+    {
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: "Infraestructura de IA a medida",
+        description:
+          "Organización de la información y los sistemas de una empresa para implementar y escalar soluciones de IA sobre su propia infraestructura, con cualquier modelo y sin depender de un proveedor específico.",
+        provider: { "@type": "Organization", name: SITE_NAME },
+      },
     },
-  },
+    {
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: TRAINING_NAME,
+        url: `${SITE_URL}${TRAINING_PATH}`,
+        description:
+          "Formación a medida para los equipos de una empresa: cada área aprende a elegir qué tareas llevar a la IA, a conectar sus datos y a dejar sus propios agentes de IA trabajando con revisión, con cualquier modelo.",
+        provider: { "@type": "Organization", name: SITE_NAME },
+      },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

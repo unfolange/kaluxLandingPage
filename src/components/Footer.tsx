@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CONTACT_EMAIL, FACEBOOK_URL, INSTAGRAM_URL } from "@/lib/content";
 import { PROJECTS_PATH } from "@/lib/projects";
+import { TRAINING_PATH } from "@/lib/training";
 import { Logo } from "./Logo";
 
 function FacebookIcon() {
@@ -38,6 +39,9 @@ export function Footer() {
           </Link>
           <Link href="/#proceso" className="hover:text-foreground">
             Proceso
+          </Link>
+          <Link href={TRAINING_PATH} className="hover:text-foreground">
+            Formación
           </Link>
           <Link href={PROJECTS_PATH} className="hover:text-foreground">
             Proyectos

@@ -6,7 +6,7 @@ El hogar de los datos de contacto es el código: `src/lib/content.ts`. Este arch
 |---|---|---|
 | Agendamiento (Cal.com) | `CONTACT_URL` | `public/llms.txt` |
 | Email | `CONTACT_EMAIL` (pendiente: es un placeholder, ver TODO en el archivo) | `public/llms.txt` |
-| WhatsApp | `WHATSAPP_NUMBER`, `WHATSAPP_URL`; `AGRO_WHATSAPP_URL` (mensaje sobre AgroIndex MCP, en `/agroindex-mcp`) | — |
+| WhatsApp | `WHATSAPP_NUMBER`, `WHATSAPP_URL`; `AGRO_WHATSAPP_URL` (mensaje sobre AgroIndex MCP, en `/agroindex-mcp`); `TRAINING_WHATSAPP_URL` (mensaje sobre la formación, en `/formacion`) | — |
 | Facebook, Instagram | `FACEBOOK_URL`, `INSTAGRAM_URL` | JSON-LD `sameAs` (lo toma de la constante) |
 | Dominio y nombre | `SITE_URL`, `SITE_NAME` | `public/llms.txt` |
 | Descripción del sitio | `SITE_DESCRIPTION` | metadatos de `src/app/layout.tsx` (de la constante) |

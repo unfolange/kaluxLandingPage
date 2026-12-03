@@ -12,7 +12,7 @@ import { Process } from "@/components/Process";
 export default function Home() {
   return (
     <>
-      <Header />
+      <Header tab="infraestructura" />
       <main className="flex-1">
         <Journey />
         <Problem />

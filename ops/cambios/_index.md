@@ -2,5 +2,6 @@
 # Cambios
 
 - [Página de Agro Commodity MCP con lista de espera](2026-12-agro-mcp-waitlist/CONTEXT.md) - Página nueva para promocionar el MCP de precios agro y abrir la lista de espera (brief)
+- [Formación en IA para equipos](2026-12-formacion-ia/CONTEXT.md) - Página /formacion (formación de equipos con ICM) y pestañas Infraestructura | Formación en el header (brief)
 - [Página de proyectos y menú Proyectos](2026-12-pagina-proyectos/CONTEXT.md) - Página intermedia /proyectos entre el home y cada producto, y menú desplegable Proyectos en el header (brief)
 - [Rediseño del sitio principal](2026-12-rediseno-sitio/CONTEXT.md) - Vista general más sofisticada y tecnológica para kaelux-ai.com (publicar)

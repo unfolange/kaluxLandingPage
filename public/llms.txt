@@ -36,6 +36,20 @@ Cualquier empresa de Latinoamérica (pyme, corporativo o banco) que:
 3. Estimación de tiempo y costo según el tamaño de la empresa y sus objetivos.
 4. Construcción de la infraestructura sobre los sistemas actuales, sin detener la operación.
 
+## Formación en IA para equipos
+
+Página: https://kaelux-ai.com/formacion
+
+Además de construir infraestructura, Kaelux forma a los equipos de una empresa para que usen IA con método. Se arma a medida por área (operaciones, finanzas, comercial, servicio al cliente, talento humano, legal), sobre casos reales del equipo, virtual o presencial.
+
+Cada área aprende a:
+- elegir qué tareas llevar a la IA, según el tiempo que consumen, cuánto mejora el resultado y cuánto cuesta prepararlas;
+- conectar los datos que cada tarea necesita, según el tipo de fuente (documentos, hojas de cálculo, CRM, ERP, bases de datos);
+- armar su propio espacio de trabajo de IA, con agentes que conocen cómo trabaja el área;
+- dejarlo listo para que los próximos agentes lo usen, con revisión y mejora continua.
+
+Funciona con la IA que la empresa ya use (ChatGPT, Claude, Gemini, Copilot u otra). No hace falta saber programar. Duración y costo se definen después de un diagnóstico de las áreas; la primera llamada no tiene costo.
+
 ## Productos propios
 
 Todos los proyectos: https://kaelux-ai.com/proyectos
@@ -54,4 +68,4 @@ AgroIndex MCP es un servidor de Model Context Protocol (MCP) de Kaelux con los p
 
 - Sitio: https://kaelux-ai.com
 - Agendar diagnóstico: https://cal.com/kaeluxai/15min
-- Email: hola@kaelux.com
+- Email: hola@kaelux-ai.com

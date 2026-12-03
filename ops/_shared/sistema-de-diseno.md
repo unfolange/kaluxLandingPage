@@ -35,6 +35,11 @@ Referencia de clima (no se copia): un landing oscuro con horizonte planetario br
 - **Campos de formulario** (`.field`, `.field-select` en `globals.css`): píldoras como los botones, borde `border`, foco con borde acento y halo; `aria-invalid` los pone en rojo suave. Primer uso: la lista de espera de `/agroindex-mcp`.
 - **Gráficos de datos** (`/agro`, `src/components/agro/`): SVG/HTML propios, sin librería. Una serie en `accent` (lo observado en `holo`); intervalos como bandas de `accent` a baja opacidad (80% más fuerte que 95%). Lo que es "más barato / más caro" usa la escala divergente `cheap` ↔ `mid` ↔ `dear`, siempre con un segundo código (signo, ▲/▼ o lado del eje). Grilla punteada en `border`, textos en colores de texto (nunca el color de la serie), etiquetas directas solo en los valores clave, tooltip o panel de detalle al pasar el puntero o tocar. Selectores como pestañas píldora sobre el panel. Ancho medido con `useChartWidth` para que el texto no se encoja en el celular. Si se agrega un color categórico, validarlo con el validador de paletas antes de usarlo.
 - **Menú desplegable** (`ProjectsMenu` en el header): el botón es píldora como los enlaces del nav, con un chevrón que gira; el panel es estructura (esquinas 2px, fondo `panel`, borde `border`). Se abre con hover y con clic/Enter; Escape, clic afuera o perder el foco lo cierran.
+- **Pestañas del sitio** (`SiteTabs`, en el header de `/` y `/formacion`): control segmentado píldora en una segunda fila del header, centrado. La pestaña activa lleva fondo `panel-raised`, un borde interior de `accent` y el punto encendido; la otra, texto `muted`. Son enlaces con `aria-current="page"`, no un cambio de contenido en el cliente.
+- **Equipo de agentes** (`AgentTeam`, hero de `/formacion`): panel (esquinas 2px, barra superior con tres puntos) con las fuentes del área como píldoras, "Tu equipo" como píldora con halo de acento, y tres agentes en celdas, cada uno con `RobotIcon` en un círculo de acento y su estado (listo con check, esperando revisión en `holo`, trabajando con un punto que late solo si no hay `prefers-reduced-motion`). Es imagen (`role="img"`). No muestra archivos ni carpetas: la página no explica cómo se construye.
+- **Ícono de agente** (`RobotIcon`): cabeza de robot en línea, `currentColor`, decorativo.
+- **Dibujos de línea de módulos** (`ModuleArt`, `/formacion`): mismo estilo que Methodology, uno por módulo de la formación.
+- **Preguntas frecuentes** (`/formacion`): `<details>` con borde inferior; el "+" es píldora y gira 45° al abrirse (`group-open:`).
 - **Íconos de alimentos** (`ProduceIcon`): dibujos de línea de 1,6 px en grilla de 32, `currentColor`, siempre decorativos (`aria-hidden`; el nombre va en el texto). Frutas, verduras, tubérculos y proteínas.
 
 ## Temas de producto
@@ -60,7 +65,7 @@ No hay apariciones al hacer scroll en cada sección ni hover en cada tarjeta.
 
 ## Componentes reutilizables
 
-`Header` (configurable por página: `nav`, `logoHref`, `cta`, `whatsappHref`), `ProjectsMenu`, `Footer`, `Logo`, `Frame`, `SectionLabel`, `CtaArrow`, `Journey`; en `src/components/agro/`: `WaitlistForm`, `ProduceIcon`, `SeasonPicker`, `Ticker`, `MoversChart`, `MarketSpread`, `SeasonCalendar`, `ForecastExplorer`, `SignalCards`, `RecipeCost`. Las secciones de `/` están en [mapa-del-sitio](mapa-del-sitio.md).
+`Header` (configurable por página: `nav`, `logoHref`, `cta`, `whatsappHref`, `tab`), `SiteTabs`, `ProjectsMenu`, `Footer`, `Logo`, `Frame`, `SectionLabel`, `CtaArrow`, `Journey`; en `src/components/training/`: `AgentTeam`, `RobotIcon`, `ModuleArt`; en `src/components/agro/`: `WaitlistForm`, `ProduceIcon`, `SeasonPicker`, `Ticker`, `MoversChart`, `MarketSpread`, `SeasonCalendar`, `ForecastExplorer`, `SignalCards`, `RecipeCost`. Las secciones de `/` están en [mapa-del-sitio](mapa-del-sitio.md).
 
 ## Referencia visual
 

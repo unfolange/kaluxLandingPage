@@ -45,6 +45,10 @@ html {
 [id] {
   scroll-margin-top: 4.5rem;
 }
+/* Pages with the "Infraestructura | Formación" tabs have a taller header. */
+:root:has(.site-tabs) [id] {
+  scroll-margin-top: 7rem;
+}
 
 body {
   background: var(--background);

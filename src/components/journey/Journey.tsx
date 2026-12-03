@@ -135,7 +135,7 @@ export function Journey() {
           ref={(el) => {
             screensRef.current[0] = el;
           }}
-          className="flex min-h-[100svh] flex-col items-center px-6 pt-28 text-center sm:pt-36"
+          className="flex min-h-[100svh] flex-col items-center px-6 pt-36 text-center sm:pt-44"
         >
           <p className="pill-label text-xs sm:text-[0.8125rem]">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
