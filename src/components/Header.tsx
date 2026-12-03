@@ -3,6 +3,7 @@ import { Logo } from "./Logo";
 import { CtaArrow } from "./CtaArrow";
 import { CONTACT_URL, WHATSAPP_URL } from "@/lib/content";
 import { ProjectsMenu } from "./ProjectsMenu";
+import { MobileMenu } from "./MobileMenu";
 
 type NavLink = { href: string; label: string };
 
@@ -55,7 +56,7 @@ export function Header({ nav = HOME_NAV, logoHref = "#top", cta, whatsappHref = 
             Tengo una pregunta
           </a>
           {cta ? (
-            <a href={cta.href} className="btn btn-primary py-1.5 pl-4 text-[0.8125rem]">
+            <a href={cta.href} className="btn btn-primary hidden py-1.5 pl-4 text-[0.8125rem] sm:inline-flex">
               {cta.label}
               <CtaArrow />
             </a>
@@ -64,12 +65,17 @@ export function Header({ nav = HOME_NAV, logoHref = "#top", cta, whatsappHref = 
               href={CONTACT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-primary py-1.5 pl-4 text-[0.8125rem]"
+              className="btn btn-primary hidden py-1.5 pl-4 text-[0.8125rem] sm:inline-flex"
             >
               Agendar diagnóstico
               <CtaArrow />
             </a>
           )}
+          <MobileMenu
+            nav={nav}
+            cta={cta ?? { href: CONTACT_URL, label: "Agendar diagnóstico", external: true }}
+            whatsappHref={whatsappHref}
+          />
         </div>
       </div>
     </header>

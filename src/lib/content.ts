@@ -4,7 +4,7 @@
 export const CONTACT_URL = "https://cal.com/kaeluxai/15min";
 
 // TODO: reemplazar por el correo real de contacto.
-export const CONTACT_EMAIL = "hola@kaelux.com";
+export const CONTACT_EMAIL = "hola@kaelux-ai.com";
 
 // Número de WhatsApp de Kaelux (Colombia, +57).
 export const WHATSAPP_NUMBER = "573228875312";
