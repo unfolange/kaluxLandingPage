@@ -19,32 +19,32 @@ const STEPS = [
     id: "personas",
     kicker: "Capa 4",
     title: "Tu equipo y tus clientes",
-    body: "Al final de la infraestructura están las personas. Tu equipo trabaja con más contexto y menos trabajo manual repetitivo. Tus clientes acceden a ella desde donde estén.",
+    body: "El objetivo de todo esto son las personas. Tu equipo tiene a mano la información que necesita y pierde menos tiempo en tareas repetitivas. Tus clientes también pueden consultarla, desde donde estén.",
     legend: true,
   },
   {
     id: "modelos",
     kicker: "Capa 3",
     title: "Cualquier modelo o herramienta",
-    body: "Claude, GPT, Gemini, Llama o el que venga después. El modelo se puede cambiar — la base que construimos contigo, no.",
+    body: "Claude, GPT, Gemini, Llama u otro. Usa el que prefieras y cámbialo cuando quieras.",
   },
   {
     id: "capa-kaelux",
     kicker: "Capa 2",
     title: "Capa Kaelux",
-    body: "Organizamos la información de tu empresa de una forma simple y clara, para que cualquier modelo de IA pueda entenderla y usarla. No mueve ni reemplaza lo que ya tienes.",
+    body: "Aquí ordenamos la información de tu empresa para que cualquier modelo de IA la pueda leer y usar. Esta capa se suma a lo que ya tienes, sin moverlo ni reemplazarlo.",
   },
   {
     id: "sistemas",
     kicker: "Capa 1",
     title: "Tus sistemas actuales",
-    body: "CRM, ERP, bases de datos, documentos, sistemas internos. Se quedan donde están: construimos al lado, sin migrarlos.",
+    body: "Tu CRM, tu ERP, tus bases de datos y tus documentos se quedan donde están. Construimos al lado, sin migrar nada.",
   },
   {
     id: "conectado",
     kicker: "",
-    title: "Conectado de punta a punta",
-    body: "De tus sistemas a cada persona que usa la IA, sobre una base que es tuya y que crece con tu empresa.",
+    title: "Todo conectado",
+    body: "Desde tus sistemas hasta cada persona que usa la IA. La base es tuya y crece a medida que crece tu empresa.",
     cta: true,
   },
 ] as const;
@@ -147,10 +147,9 @@ export function Journey() {
             Construye infraestructura.
           </h1>
           <p className="mt-7 max-w-[36rem] text-base leading-[1.65] text-muted sm:text-lg">
-            Kaelux construye la base que le permite a tu empresa implementar
-            y seguir desarrollando soluciones de IA sobre sus propios
-            sistemas — sin migrar tus datos y sin quedar atada a un modelo
-            o proveedor específico.
+            Organizamos la información de tu empresa para que puedas usar IA
+            sobre los sistemas que ya tienes, sin migrar datos y sin atarte a
+            un modelo o proveedor.
           </p>
           <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
             <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">

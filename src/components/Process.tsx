@@ -5,22 +5,22 @@ const STEPS = [
   {
     tag: "1",
     title: "Llamada inicial",
-    body: "Te mostramos cómo trabajamos y escuchamos tu operación, tus sistemas y tus objetivos con IA.",
+    body: "Nos cuentas cómo funciona tu operación y qué quieres lograr con IA. Te explicamos cómo trabajamos.",
   },
   {
     tag: "2",
     title: "Diagnóstico",
-    body: "Evaluamos tus sistemas y tus datos, y definimos dónde y cómo construir esa base.",
+    body: "Revisamos tus sistemas y tus datos para definir por dónde empezar.",
   },
   {
     tag: "3",
     title: "Estimación",
-    body: "Tiempo y costo del proyecto, según el tamaño de tu empresa, tus datos y tus objetivos.",
+    body: "Te damos el tiempo y el costo del proyecto, según lo que encontramos en el diagnóstico.",
   },
   {
     tag: "4",
     title: "Construcción",
-    body: "Implementamos la infraestructura sobre tus sistemas actuales, sin detener tu operación.",
+    body: "Construimos sobre tus sistemas actuales, sin detener tu operación.",
   },
 ];
 
@@ -30,8 +30,7 @@ export function Process() {
       <SectionLabel number="06">CÓMO TRABAJAMOS</SectionLabel>
 
       <h2 className="mt-6 max-w-3xl text-[2rem] font-semibold leading-[1.12] tracking-[-0.02em] text-balance sm:text-[2.75rem]">
-        Cuatro pasos, desde la primera llamada hasta la infraestructura
-        construida.
+        Así trabajamos, desde la primera llamada hasta la entrega.
       </h2>
 
       {/* The one real sequence on the page: its track fills as you scroll. */}

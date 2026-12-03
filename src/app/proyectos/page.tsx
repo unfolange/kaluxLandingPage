@@ -13,7 +13,7 @@ import { PROJECTS, PROJECTS_PATH, PROJECT_STATUS_LABEL } from "@/lib/projects";
 
 const TITLE = "Proyectos de Kaelux";
 const DESCRIPTION =
-  "Productos propios de Kaelux: nuestra tesis de infraestructura aplicada a datos reales, lista para que cualquier modelo de IA la use.";
+  "Productos propios de Kaelux: datos reales organizados para que cualquier modelo de IA los pueda consultar.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -81,8 +81,8 @@ export default function ProjectsPage() {
               Lo que construimos con nuestros propios datos.
             </h1>
             <p className="mt-7 max-w-[38rem] text-base leading-[1.65] text-muted sm:text-lg">
-              La misma tesis que aplicamos en cada empresa —información organizada en una capa que
-              cualquier modelo de IA puede usar— llevada a productos propios.
+              Hacemos con nuestros propios datos lo mismo que hacemos en cada empresa: organizar la
+              información para que cualquier modelo de IA la pueda usar.
             </p>
           </div>
         </section>
@@ -91,7 +91,7 @@ export default function ProjectsPage() {
         <Frame id="lista" colClassName="pb-0 lg:pb-0">
           <SectionLabel number="01">PROYECTOS</SectionLabel>
           <h2 className="mt-6 max-w-3xl text-[2rem] font-semibold leading-[1.12] tracking-[-0.02em] text-balance sm:text-[2.75rem]">
-            Cada uno, una capa de datos lista para cualquier IA.
+            Cada proyecto es una capa de datos que cualquier IA puede consultar.
           </h2>
           <ul className="cells mt-16 border-b-0 md:grid-cols-2">
             {PROJECTS.map((p) => (
@@ -160,7 +160,7 @@ export default function ProjectsPage() {
         <Frame id="contacto" colClassName="text-center">
           <SectionLabel number="02" className="justify-center">TU EMPRESA</SectionLabel>
           <h2 className="mx-auto mt-6 max-w-2xl text-[2rem] font-semibold leading-[1.12] tracking-[-0.02em] text-balance sm:text-[2.75rem]">
-            Lo mismo, sobre los datos de tu empresa.
+            ¿Quieres algo así con los datos de tu empresa?
           </h2>
           <p className="mx-auto mt-6 max-w-md leading-[1.65] text-muted">
             Construimos esta capa sobre tus sistemas actuales, sin migrarlos y sin atarte a un proveedor.

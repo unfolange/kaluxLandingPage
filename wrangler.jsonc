@@ -9,7 +9,10 @@
 		"directory": ".open-next/assets",
 		"binding": "ASSETS"
 	},
-	"observability": { "enabled": true }
+	"observability": { "enabled": true },
+	"vars": {
+    		"KV_REST_API_URL": "https://measured-orca-235231.upstash.io"
+	},
 	// Waitlist secrets (not in this file): KV_REST_API_URL, KV_REST_API_TOKEN.
 	// Set with `npx wrangler secret put <NAME>`; locally in .dev.vars.
 }

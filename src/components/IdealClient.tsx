@@ -5,7 +5,7 @@ const CRITERIA = [
   {
     tag: "01",
     title: "Operación digitalizada",
-    body: "Ya trabajan con CRM, ERP, bases de datos u otros sistemas propios — no parten de cero.",
+    body: "Ya usan CRM, ERP, bases de datos u otros sistemas propios.",
   },
   {
     tag: "02",
@@ -15,7 +15,7 @@ const CRITERIA = [
   {
     tag: "03",
     title: "No saben por dónde empezar",
-    body: "Quieren implementar IA pero no tienen claro cómo organizar su data ni qué proveedor elegir.",
+    body: "Quieren implementar IA pero no tienen claro cómo organizar sus datos ni qué proveedor elegir.",
   },
   {
     tag: "04",
@@ -30,12 +30,12 @@ export function IdealClient() {
       <SectionLabel number="05">PARA QUIÉN ES</SectionLabel>
 
       <h2 className="mt-6 max-w-3xl text-[2rem] font-semibold leading-[1.12] tracking-[-0.02em] text-balance sm:text-[2.75rem]">
-        No filtramos por industria ni tamaño. Filtramos por esto.
+        Trabajamos mejor con empresas que cumplen estas cuatro condiciones.
       </h2>
       <p className="mt-6 max-w-[40rem] leading-[1.65] text-muted">
-        Trabajamos con cualquier empresa que quiera implementar IA en
-        serio — pyme, corporativo o banco. Lo que importa no es el sector,
-        es qué tan lista está tu operación para construir sobre ella.
+        Puede ser una pyme, un corporativo o un banco, y el sector da igual.
+        Lo que cuenta es que tu operación ya tenga sistemas y datos sobre los
+        cuales construir.
       </p>
 
       <div className="cells mt-16 border-b-0 sm:grid-cols-2">

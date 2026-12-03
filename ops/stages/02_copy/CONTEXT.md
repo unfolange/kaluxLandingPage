@@ -5,6 +5,7 @@ Un trabajo: escribir en español, sección por sección, todo el texto que va a 
 ## Entradas
 - Trabajo (esta corrida): `../../cambios/<slug>/brief.md`
 - Referencia (siempre): `../../_shared/marca-y-voz.md`
+- Referencia (siempre): `../../_shared/redaccion.md`
 - Referencia (siempre): `../../_shared/posicionamiento.md`
 - Referencia (siempre): `../../_shared/contacto-y-enlaces.md`
 - Referencia (siempre): `../../_templates/cambio/copy.md`

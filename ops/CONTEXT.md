@@ -30,6 +30,6 @@ Una unidad de trabajo es un cambio o una página nueva: `cambios/AAAA-MM-slug/`,
 
 ## Referencia (estable, la usan todas las corridas)
 
-`_shared/`: [marca-y-voz](_shared/marca-y-voz.md) · [posicionamiento](_shared/posicionamiento.md) · [sistema-de-diseno](_shared/sistema-de-diseno.md) · [contacto-y-enlaces](_shared/contacto-y-enlaces.md) · [mapa-del-sitio](_shared/mapa-del-sitio.md) · [checklist-seo](_shared/checklist-seo.md)
+`_shared/`: [marca-y-voz](_shared/marca-y-voz.md) · [redaccion](_shared/redaccion.md) · [posicionamiento](_shared/posicionamiento.md) · [sistema-de-diseno](_shared/sistema-de-diseno.md) · [contacto-y-enlaces](_shared/contacto-y-enlaces.md) · [mapa-del-sitio](_shared/mapa-del-sitio.md) · [checklist-seo](_shared/checklist-seo.md)
 
 Si un cambio modifica algo de `_shared/` (p. ej. un rediseño cambia el sistema de diseño), actualizar ese archivo es parte del build del cambio.

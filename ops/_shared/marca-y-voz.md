@@ -1,12 +1,12 @@
 # Marca y voz — cómo suena Kaelux
 
-Lo usa: 02_copy (siempre), 01_brief (para el tono del pedido). Ejemplo vivo: el copy actual en `src/components/`.
+Lo usa: 02_copy (siempre), 01_brief (para el tono del pedido). Ejemplo vivo: el copy actual en `src/components/`. Las reglas concretas de redacción (puntuación, frases y palabras que evitar) están en [redaccion](redaccion.md).
 
 ## Tono
 
 - **Español neutro latinoamericano, tuteo.** "tu empresa", "Cuéntanos qué tienes". Nunca "usted" ni voseo.
-- **Directo y sobrio.** Frases cortas, afirmaciones claras. Cero hype: nada de "revolucionario", "potencia tu negocio", "la magia de la IA".
-- **Contraste como recurso.** El patrón de la marca es "No X. Y.": *No compres agentes. Construye infraestructura.* Úsalo con medida, una vez por página como máximo en un titular.
+- **Directo y sobrio.** Frases cortas, afirmaciones claras, como se diría en una llamada con un cliente. Habla Kaelux en plural ("organizamos", "construimos"). Cero hype: nada de "revolucionario", "potencia tu negocio", "la magia de la IA".
+- **Contraste solo en el hero.** El patrón "No X. Y." vive en un único lugar: *No compres agentes. Construye infraestructura.* En el resto del sitio se escribe con frases normales (ver [redaccion](redaccion.md)).
 - **Técnico pero legible.** Se puede hablar de capas, modelos, sistemas; siempre explicado para quien dirige una empresa, no para un ingeniero.
 - **Aumento, no reemplazo.** La IA hace más capaz al equipo; nunca se promete reducir personal.
 

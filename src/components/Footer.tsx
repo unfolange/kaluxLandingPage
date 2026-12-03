@@ -70,7 +70,7 @@ export function Footer() {
       </div>
 
       <div className="mt-10 border-t border-border pt-6 text-xs text-muted">
-        <p>© {new Date().getFullYear()} Kaelux. Infraestructura, no agentes sueltos.</p>
+        <p>© {new Date().getFullYear()} Kaelux. Infraestructura de IA para empresas de Latinoamérica.</p>
       </div>
       </div>
     </footer>

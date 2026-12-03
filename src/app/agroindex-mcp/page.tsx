@@ -53,7 +53,7 @@ const jsonLd = {
   description: DESCRIPTION,
   inLanguage: "es",
   areaServed: "Colombia",
-  isBasedOn: "DANE SIPSA — Sistema de Información de Precios y Abastecimiento del Sector Agropecuario",
+  isBasedOn: "DANE SIPSA (Sistema de Información de Precios y Abastecimiento del Sector Agropecuario)",
   creativeWorkStatus: "Lista de espera",
   provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
 };
@@ -323,8 +323,8 @@ export default function AgroPage() {
             ))}
           </ol>
           <p className="mt-16 max-w-[40rem] border-l border-accent pl-5 text-sm leading-relaxed text-muted">
-            Es la tesis de Kaelux aplicada a nuestros propios datos: información organizada en una capa
-            que sirve a cualquier modelo.{" "}
+            Es lo mismo que Kaelux hace en cada empresa, aplicado a nuestros propios datos: información
+            organizada en una capa que sirve a cualquier modelo.{" "}
             <Link href="/" className="font-medium text-foreground underline decoration-accent/60 underline-offset-4 hover:decoration-accent">
               Conoce Kaelux
             </Link>

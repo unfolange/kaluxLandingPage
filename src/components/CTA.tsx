@@ -13,11 +13,11 @@ export function CTA() {
       <div className="relative pb-32">
         <SectionLabel number="07" className="justify-center">EMPECEMOS</SectionLabel>
         <h2 className="mx-auto mt-6 max-w-2xl text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.025em] text-balance sm:text-[3.25rem]">
-          Cuéntanos qué tienes. Te decimos qué se puede construir.
+          Cuéntanos qué sistemas tienes y te decimos qué se puede construir.
         </h2>
         <p className="mx-auto mt-6 max-w-md leading-[1.65] text-muted">
-          Una llamada, sin costo, para entender tu operación. El diagnóstico
-          y la estimación vienen después, hechos a tu medida.
+          La primera llamada no tiene costo. Si tiene sentido seguir, después
+          vienen el diagnóstico y la estimación.
         </p>
         <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">

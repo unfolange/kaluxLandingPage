@@ -6,15 +6,15 @@ const AGENT_ISSUES = [
   "Depende de un solo proveedor y de su precio",
   "Automatiza una tarea puntual, no tu operación",
   "Si cambias de herramienta, pierdes lo construido",
-  "Se diseña para reemplazar tareas, no para potenciar personas",
+  "Está pensado para quitarle tareas a la gente, no para ayudarla",
 ];
 
 const INFRA_TRAITS = [
   "Vive dentro de tus propios sistemas y tus propios datos",
   "Funciona con cualquier modelo, sin atarte a uno solo",
-  "Es la base para automatizar y aumentar cualquier proceso futuro",
+  "Sirve de base para cualquier proceso que quieras mejorar después",
   "Se queda contigo aunque cambies de proveedor de IA",
-  "Se diseña para aumentar la productividad de tu equipo",
+  "Está pensada para que tu equipo rinda más",
 ];
 
 export function Problem() {
@@ -23,15 +23,15 @@ export function Problem() {
       <SectionLabel number="01">EL PROBLEMA</SectionLabel>
 
       <h2 className="mt-6 max-w-3xl text-[2rem] font-semibold leading-[1.12] tracking-[-0.02em] text-balance sm:text-[2.75rem]">
-        La industria te vende agentes sueltos. Nadie te está construyendo
-        el lugar donde deberían vivir.
+        Te ofrecen agentes de IA, pero casi nadie se ocupa del entorno donde
+        deberían funcionar.
       </h2>
 
       <p className="mt-6 max-w-[40rem] leading-[1.65] text-muted">
-        Hoy la mayoría de proveedores de IA te venden herramientas de
-        código cerrado, enfocadas en automatizar una tarea aislada. El
-        resultado: agentes que no se integran entre sí, no escalan con tu
-        operación y te dejan atado a un proveedor específico.
+        La mayoría de proveedores de IA ofrecen herramientas cerradas que
+        automatizan una sola tarea. Con el tiempo terminas con varios agentes
+        que no se hablan entre sí y que solo funcionan con el proveedor que
+        los vendió.
       </p>
 
       <div className="cells mt-16 border-b-0 md:grid-cols-2">

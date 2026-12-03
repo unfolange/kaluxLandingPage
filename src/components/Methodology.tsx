@@ -65,7 +65,7 @@ const PRINCIPLES = [
   {
     tag: "01",
     title: "Fácil de entender",
-    body: "Tu información queda organizada de forma clara — no escondida en un sistema que solo una herramienta sabe leer.",
+    body: "Tu información queda ordenada de forma que cualquiera la entienda, en vez de quedar encerrada en un sistema que solo una herramienta sabe leer.",
     Art: Organized,
   },
   {
@@ -77,13 +77,13 @@ const PRINCIPLES = [
   {
     tag: "03",
     title: "Funciona con cualquier IA",
-    body: "No dependemos de un modelo, una herramienta ni un proveedor específico. Si cambias de proveedor, lo que construimos se queda contigo.",
+    body: "Lo que construimos no depende de ningún modelo, herramienta o proveedor en particular. Si cambias de proveedor, todo sigue siendo tuyo.",
     Art: AnyModel,
   },
   {
     tag: "04",
     title: "Crece con tu empresa",
-    body: "Cada vez que necesitas algo nuevo, lo agregamos a lo que ya existe — no empezamos de cero cada vez.",
+    body: "Cuando necesitas algo nuevo, lo agregamos sobre lo que ya está hecho. No hay que empezar de cero.",
     Art: Grows,
   },
 ];
@@ -97,10 +97,8 @@ export function Methodology() {
         Organizamos tu información para que cualquier IA pueda usarla
       </h2>
       <p className="mt-6 max-w-[40rem] leading-[1.65] text-muted">
-        Así construimos esa base: ordenamos la información de tu empresa
-        de una forma simple y clara, para que cualquier modelo de IA
-        pueda entenderla y usarla — hoy, y a medida que la tecnología
-        cambie.
+        Cada proyecto sigue los mismos cuatro principios, sea para una pyme
+        o para un banco.
       </p>
 
       <div className="cells mt-16 border-b-0 sm:grid-cols-2">

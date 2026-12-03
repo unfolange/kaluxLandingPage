@@ -10,12 +10,12 @@ export function ModelAgnostic() {
         <div>
           <SectionLabel number="04">SIN ATARTE A UN PROVEEDOR</SectionLabel>
           <h2 className="mt-6 text-[2rem] font-semibold leading-[1.12] tracking-[-0.02em] text-balance sm:text-[2.75rem]">
-            Se conecta con cualquier modelo. Hoy, y el que venga después.
+            Funciona con el modelo que uses hoy y con los que salgan después.
           </h2>
           <p className="mt-6 max-w-[34rem] leading-[1.65] text-muted">
-            Lo que construimos no depende de un modelo ni de una herramienta
-            específica. El modelo se puede cambiar — la base que construimos
-            contigo, no.
+            Los modelos cambian cada pocos meses. Por eso lo que construimos
+            no depende de ninguno: si mañana quieres cambiar, la base sigue
+            siendo la misma.
           </p>
         </div>
 
@@ -35,7 +35,7 @@ export function ModelAgnostic() {
           <li className="flex flex-col items-center">
             <span aria-hidden="true" className="hidden h-6 w-px bg-accent/50 sm:block" />
             <span className="rounded-full border border-dashed border-accent/60 px-4 py-2 text-sm font-medium text-accent">
-              el modelo open-source que elijas
+              o un modelo de código abierto
             </span>
           </li>
         </ul>

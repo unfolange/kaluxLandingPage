@@ -4,15 +4,15 @@ import { SectionLabel } from "./SectionLabel";
 const CONTRASTS = [
   {
     tag: "AUTOMATIZACIÓN",
-    body: "Resuelve una tarea puntual, en aislamiento. Es lo que vende el resto de la industria.",
+    body: "Resuelve una tarea puntual, por separado del resto. Es lo que ofrece la mayoría del mercado.",
   },
   {
     tag: "AUMENTO",
-    body: "Potencia una operación completa, de punta a punta, con el equipo que ya tienes.",
+    body: "Mejora la operación completa y trabaja junto al equipo que ya tienes.",
   },
   {
     tag: "NUESTRA APUESTA",
-    body: "Infraestructura que hace a tu equipo más capaz — no un equipo más pequeño.",
+    body: "Una base que hace más capaz a tu equipo. La meta nunca es tener menos gente.",
   },
 ];
 
@@ -47,14 +47,14 @@ export function Philosophy() {
         <div className="relative">
           <SectionLabel number="03" className="justify-center">NUESTRA POSICIÓN</SectionLabel>
           <h2 className="mx-auto mt-8 max-w-4xl text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.025em] text-balance sm:text-[3.5rem]">
-            No construimos para reemplazar personas. Construimos para que
-            hagan más.
+            Construimos para que tu equipo haga más con las personas que ya
+            tiene.
           </h2>
           <p className="mx-auto mt-8 max-w-[38rem] leading-[1.65] text-muted">
-            La mayoría de la industria vende IA para automatizar tareas
-            sueltas y reducir cabezas. Nuestra metodología está diseñada para
-            lo contrario: darle a las personas que ya tienes más contexto,
-            menos fricción y menos trabajo manual repetitivo.
+            Buena parte de la IA que se vende hoy busca automatizar tareas
+            sueltas y recortar personal. Nosotros vamos por otro lado: que la
+            gente que ya trabaja contigo tenga la información a mano y pierda
+            menos tiempo en tareas repetitivas.
           </p>
         </div>
       </div>

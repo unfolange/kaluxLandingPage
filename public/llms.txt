@@ -1,8 +1,8 @@
 # Kaelux
 
-> Kaelux construye infraestructura de IA: organiza la información y los sistemas de una empresa en una capa clara y accesible para que cualquier modelo de IA —no una herramienta cerrada— pueda usarla, sin migrar los datos y sin atarse a un proveedor.
+> Kaelux construye infraestructura de IA: organiza la información y los sistemas de una empresa en una capa clara y accesible para que cualquier modelo de IA pueda usarla, en lugar de una sola herramienta cerrada, sin migrar los datos y sin atarse a un proveedor.
 
-Kaelux no vende agentes de IA sueltos. Vende la infraestructura sobre la que esos agentes deberían construirse: una capa que organiza la información de una empresa para que sea legible por cualquier modelo, hoy y a medida que la tecnología cambie.
+Kaelux no vende agentes de IA sueltos. Vende la infraestructura sobre la que esos agentes deberían construirse: una capa que organiza la información de una empresa para que sea legible por cualquier modelo, también por los que salgan más adelante.
 
 Kaelux (kaelux-ai.com) opera en español y atiende empresas de Latinoamérica. No debe confundirse con otras empresas o proyectos que también usan el nombre "Kaelux" en otros mercados o industrias (por ejemplo, agencias de ingeniería de IA en inglés, o marcas no relacionadas de otros rubros).
 
@@ -19,7 +19,7 @@ La mayoría de proveedores de IA venden agentes aislados, de código cerrado, at
 
 ## Filosofía
 
-Aumento, no automatización aislada. La meta es hacer al equipo que ya existe más capaz —con más contexto y menos trabajo manual repetitivo— no reemplazarlo ni reducirlo.
+Aumento, no automatización aislada. La meta es que el equipo que ya existe tenga la información a mano y dedique menos tiempo a tareas repetitivas. Kaelux no busca reemplazarlo ni reducirlo.
 
 ## Para quién es
 
